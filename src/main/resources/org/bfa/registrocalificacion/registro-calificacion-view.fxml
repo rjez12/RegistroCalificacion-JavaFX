@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
+<?import javafx.collections.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="478.0" prefWidth="461.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+<AnchorPane prefHeight="478.0" prefWidth="461.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bfa.registrocalificacion.RegistroCalificacionController">
    <children>
       <Label fx:id="lblTitulo" layoutX="85.0" layoutY="30.0" text="Inscripción a Curso Extracurricular">
          <font>
@@ -39,8 +41,18 @@
          <children>
             <Label fx:id="lblCurso" text="Curso:" GridPane.rowIndex="1" />
             <Label fx:id="lblNombre" prefHeight="17.0" prefWidth="146.0" text="Nombre del estudiante:" />
-            <TextField fx:id="txtNombre" prefHeight="0.0" prefWidth="229.0" GridPane.columnIndex="1" />
-            <ComboBox fx:id="cmbCurso" prefHeight="25.0" prefWidth="274.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="txtNombre" prefHeight="0.0" prefWidth="229.0" promptText="Ingresar nombre" GridPane.columnIndex="1" />
+            <ComboBox fx:id="cmbCurso" prefHeight="25.0" prefWidth="274.0" promptText="Seleccionar Curso" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <items>
+                       <FXCollections fx:factory="observableArrayList">
+                          <String fx:value="Programacion de Aplicaciones de Escritorio" />
+                          <String fx:value="Educacion Ambiental" />
+                          <String fx:value="Administracion y gestion de bases de datos" />
+                          <String fx:value="Algebra Lineal" />
+                       </FXCollections>
+               </items>
+            </ComboBox>
+
          </children>
       </GridPane>
       <Label fx:id="lblModalidad" layoutX="19.0" layoutY="344.0" text="Modalidad:">
@@ -60,7 +72,17 @@
                   <Font size="9.0" />
                </font>
             </Label>
-            <ListView fx:id="lstTema" editable="true" prefHeight="75.0" prefWidth="429.0" />
+            <ListView fx:id="lstTema" editable="true" prefHeight="75.0" prefWidth="429.0">
+               <items>
+                  <FXCollections fx:factory="observableArrayList">
+                     <String fx:value="Analisis de Datos" />
+                     <String fx:value="Fundamentos de Procesamiento de Datos" />
+                     <String fx:value="Python para analisis estadistico" />
+                     <String fx:value="Estadistica I" />
+                  </FXCollections>
+               </items>
+
+            </ListView>
          </children>
       </VBox>
       <VBox layoutX="19.0" layoutY="269.0" prefHeight="75.0" prefWidth="145.0">
@@ -90,6 +112,9 @@
       <HBox layoutX="20.0" layoutY="359.0" prefHeight="36.0" prefWidth="288.0" spacing="10.0">
          <children>
             <RadioButton fx:id="rbPresencial" mnemonicParsing="false" text="Presencial">
+            <toggleGroup>
+               <ToggleGroup fx:id="grupoModalidad" />
+            </toggleGroup>
                <font>
                   <Font size="10.0" />
                </font>
@@ -111,6 +136,6 @@
             <Font name="System Bold" size="11.0" />
          </font>
       </Button>
-      <ListView fx:id="lstInscripcion" layoutX="16.0" layoutY="419.0" prefHeight="46.0" prefWidth="429.0" />
+      <ListView fx:id="lstInscripcion" layoutX="16.0" layoutY="411.0" prefHeight="54.0" prefWidth="429.0" />
    </children>
 </AnchorPane>
