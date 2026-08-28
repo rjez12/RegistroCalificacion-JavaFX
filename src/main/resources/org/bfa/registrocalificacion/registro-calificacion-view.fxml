@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="478.0" prefWidth="461.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+   <children>
+      <Label fx:id="lblTitulo" layoutX="85.0" layoutY="30.0" text="Inscripción a Curso Extracurricular">
+         <font>
+            <Font name="System Bold" size="17.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblSubtitulo" layoutX="86.0" layoutY="56.0" text="Completa la información para registrar al estudiante.">
+         <font>
+            <Font name="System Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="84.0" layoutY="299.0">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Label layoutX="84.0" layoutY="314.0">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <GridPane layoutX="19.0" layoutY="83.0" prefHeight="75.0" prefWidth="410.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="254.00001525878906" minWidth="10.0" prefWidth="135.99998474121094" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="277.00001525878906" minWidth="10.0" prefWidth="274.6666819254557" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints maxHeight="34.99999237060547" minHeight="10.0" prefHeight="34.99999237060547" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="38.333333333333336" minHeight="10.0" prefHeight="32.333333333333336" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="23.0" minHeight="3.0" prefHeight="9.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label fx:id="lblCurso" text="Curso:" GridPane.rowIndex="1" />
+            <Label fx:id="lblNombre" prefHeight="17.0" prefWidth="146.0" text="Nombre del estudiante:" />
+            <TextField fx:id="txtNombre" prefHeight="0.0" prefWidth="229.0" GridPane.columnIndex="1" />
+            <ComboBox fx:id="cmbCurso" prefHeight="25.0" prefWidth="274.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         </children>
+      </GridPane>
+      <Label fx:id="lblModalidad" layoutX="19.0" layoutY="344.0" text="Modalidad:">
+         <font>
+            <Font name="System Bold" size="10.0" />
+         </font>
+      </Label>
+      <VBox layoutX="19.0" layoutY="158.0" prefHeight="113.0" prefWidth="410.0">
+         <children>
+            <Label fx:id="lblTema" text="Tema de Interés:">
+               <font>
+                  <Font name="System Bold" size="10.0" />
+               </font>
+            </Label>
+            <Label text="Puede seleccionar uno o varios temas.">
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </Label>
+            <ListView fx:id="lstTema" editable="true" prefHeight="75.0" prefWidth="429.0" />
+         </children>
+      </VBox>
+      <VBox layoutX="19.0" layoutY="269.0" prefHeight="75.0" prefWidth="145.0">
+         <children>
+            <Label fx:id="lblServicios" text="Servicios Adicionales:">
+               <font>
+                  <Font name="System Bold" size="10.0" />
+               </font>
+            </Label>
+            <CheckBox fx:id="chkMaterial" mnemonicParsing="false" text="Incluir material digital">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </CheckBox>
+            <CheckBox fx:id="chkCertificado" mnemonicParsing="false" text="Solicitar certificado">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </CheckBox>
+            <CheckBox fx:id="chkNotificaciones" mnemonicParsing="false" text="Recibir Notificaciones por correo">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </CheckBox>
+         </children>
+      </VBox>
+      <HBox layoutX="20.0" layoutY="359.0" prefHeight="36.0" prefWidth="288.0" spacing="10.0">
+         <children>
+            <RadioButton fx:id="rbPresencial" mnemonicParsing="false" text="Presencial">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </RadioButton>
+            <RadioButton fx:id="rbVirtual" mnemonicParsing="false" text="Virtual">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </RadioButton>
+            <RadioButton fx:id="rbHibrida" mnemonicParsing="false" text="Hibrida">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </RadioButton>
+         </children>
+      </HBox>
+      <Button fx:id="registrarInscripcion" layoutX="154.0" layoutY="382.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="135.0" text="Registrar Inscripción">
+         <font>
+            <Font name="System Bold" size="11.0" />
+         </font>
+      </Button>
+      <ListView fx:id="lstInscripcion" layoutX="16.0" layoutY="419.0" prefHeight="46.0" prefWidth="429.0" />
+   </children>
+</AnchorPane>
